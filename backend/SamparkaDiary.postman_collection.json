@@ -1,0 +1,352 @@
+{
+  "info": {
+    "name": "Samparka Diary API",
+    "description": "Complete Postman collection for Samparka Diary Backend API.\n\nSetup:\n1. Set the `base_url` variable to `http://localhost:5000`\n2. Set the `token` variable to your Firebase ID Token after logging in\n3. Run Register first, then get a token from the Firebase client and paste it.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:5000" },
+    { "key": "token",    "value": "PASTE_YOUR_FIREBASE_ID_TOKEN_HERE" },
+    { "key": "contact_id",    "value": "" },
+    { "key": "note_id",       "value": "" },
+    { "key": "reminder_id",   "value": "" },
+    { "key": "relationship_id","value": "" }
+  ],
+  "item": [
+    {
+      "name": "🔐 Auth",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Aarav Sharma\",\n  \"email\": \"aarav@example.com\",\n  \"password\": \"Test@1234\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/auth/register", "host": ["{{base_url}}"], "path": ["api","auth","register"] }
+          }
+        },
+        {
+          "name": "Login (Info)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"aarav@example.com\",\n  \"password\": \"Test@1234\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/auth/login", "host": ["{{base_url}}"], "path": ["api","auth","login"] }
+          }
+        },
+        {
+          "name": "Get Profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/api/auth/profile", "host": ["{{base_url}}"], "path": ["api","auth","profile"] }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/api/auth/logout", "host": ["{{base_url}}"], "path": ["api","auth","logout"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "📇 Contacts",
+      "item": [
+        {
+          "name": "Add Contact",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type",  "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sita Sharma\",\n  \"phoneNumber\": \"9841000000\",\n  \"email\": \"sita@example.com\",\n  \"address\": \"Kathmandu, Nepal\",\n  \"relationshipTag\": \"Didi\",\n  \"birthday\": \"1995-05-12\",\n  \"anniversary\": null,\n  \"notes\": \"Close family member\",\n  \"emergencyContact\": false,\n  \"photoURL\": \"\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/contacts", "host": ["{{base_url}}"], "path": ["api","contacts"] }
+          }
+        },
+        {
+          "name": "Get All Contacts",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/api/contacts", "host": ["{{base_url}}"], "path": ["api","contacts"] }
+          }
+        },
+        {
+          "name": "Get Contact by ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/api/contacts/{{contact_id}}", "host": ["{{base_url}}"], "path": ["api","contacts","{{contact_id}}"] }
+          }
+        },
+        {
+          "name": "Update Contact",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type",  "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phoneNumber\": \"9841111111\",\n  \"address\": \"Lalitpur, Nepal\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/contacts/{{contact_id}}", "host": ["{{base_url}}"], "path": ["api","contacts","{{contact_id}}"] }
+          }
+        },
+        {
+          "name": "Delete Contact",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/api/contacts/{{contact_id}}", "host": ["{{base_url}}"], "path": ["api","contacts","{{contact_id}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🏷️ Relationships",
+      "item": [
+        {
+          "name": "Get All Relationships",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/api/relationships", "host": ["{{base_url}}"], "path": ["api","relationships"] }
+          }
+        },
+        {
+          "name": "Add Custom Relationship",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type",  "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"relationshipName\": \"Saathi\"\n}" },
+            "url": { "raw": "{{base_url}}/api/relationships", "host": ["{{base_url}}"], "path": ["api","relationships"] }
+          }
+        },
+        {
+          "name": "Delete Relationship",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/api/relationships/{{relationship_id}}", "host": ["{{base_url}}"], "path": ["api","relationships","{{relationship_id}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "📝 Notes",
+      "item": [
+        {
+          "name": "Add Note",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type",  "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"contactId\": \"{{contact_id}}\",\n  \"noteText\": \"Met at Dashain in 2024. Discussed job plans.\"\n}" },
+            "url": { "raw": "{{base_url}}/api/notes", "host": ["{{base_url}}"], "path": ["api","notes"] }
+          }
+        },
+        {
+          "name": "Get Notes for Contact",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/api/notes/{{contact_id}}", "host": ["{{base_url}}"], "path": ["api","notes","{{contact_id}}"] }
+          }
+        },
+        {
+          "name": "Edit Note",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type",  "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"noteText\": \"Updated: Called on Tihar 2024.\"\n}" },
+            "url": { "raw": "{{base_url}}/api/notes/{{note_id}}", "host": ["{{base_url}}"], "path": ["api","notes","{{note_id}}"] }
+          }
+        },
+        {
+          "name": "Delete Note",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/api/notes/{{note_id}}", "host": ["{{base_url}}"], "path": ["api","notes","{{note_id}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "⏰ Reminders",
+      "item": [
+        {
+          "name": "Add Reminder",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type",  "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"contactId\": \"{{contact_id}}\",\n  \"title\": \"Sita's Birthday\",\n  \"description\": \"Don't forget to call!\",\n  \"reminderDate\": \"2025-05-12T08:00:00.000Z\",\n  \"type\": \"Birthday\",\n  \"status\": \"Pending\"\n}" },
+            "url": { "raw": "{{base_url}}/api/reminders", "host": ["{{base_url}}"], "path": ["api","reminders"] }
+          }
+        },
+        {
+          "name": "Get All Reminders",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/api/reminders", "host": ["{{base_url}}"], "path": ["api","reminders"] }
+          }
+        },
+        {
+          "name": "Update Reminder",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type",  "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"Done\"\n}" },
+            "url": { "raw": "{{base_url}}/api/reminders/{{reminder_id}}", "host": ["{{base_url}}"], "path": ["api","reminders","{{reminder_id}}"] }
+          }
+        },
+        {
+          "name": "Delete Reminder",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/api/reminders/{{reminder_id}}", "host": ["{{base_url}}"], "path": ["api","reminders","{{reminder_id}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🚨 Emergency",
+      "item": [
+        {
+          "name": "Get Emergency Contacts",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/api/emergency", "host": ["{{base_url}}"], "path": ["api","emergency"] }
+          }
+        },
+        {
+          "name": "Toggle Emergency Status",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/api/emergency/{{contact_id}}", "host": ["{{base_url}}"], "path": ["api","emergency","{{contact_id}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🔍 Search",
+      "item": [
+        {
+          "name": "Search by Name",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/api/search?q=Sita", "host": ["{{base_url}}"], "path": ["api","search"], "query": [{"key":"q","value":"Sita"}] }
+          }
+        },
+        {
+          "name": "Filter by Relationship",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/api/search?relationship=Didi", "host": ["{{base_url}}"], "path": ["api","search"], "query": [{"key":"relationship","value":"Didi"}] }
+          }
+        },
+        {
+          "name": "Filter Emergency Only",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/api/search?emergency=true", "host": ["{{base_url}}"], "path": ["api","search"], "query": [{"key":"emergency","value":"true"}] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "📸 Upload",
+      "item": [
+        {
+          "name": "Upload Contact Photo",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [{ "key": "photo", "type": "file", "src": "" }]
+            },
+            "url": { "raw": "{{base_url}}/api/upload", "host": ["{{base_url}}"], "path": ["api","upload"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "👨‍💼 Admin",
+      "item": [
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/api/admin/users", "host": ["{{base_url}}"], "path": ["api","admin","users"] }
+          }
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/api/admin/user/USER_UID_HERE", "host": ["{{base_url}}"], "path": ["api","admin","user","USER_UID_HERE"] }
+          }
+        },
+        {
+          "name": "Dashboard Stats",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/api/admin/dashboard", "host": ["{{base_url}}"], "path": ["api","admin","dashboard"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "⚡ Health Check",
+      "item": [
+        {
+          "name": "API Root",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/", "host": ["{{base_url}}"], "path": [""] }
+          }
+        }
+      ]
+    }
+  ]
+}

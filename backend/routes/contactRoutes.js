@@ -1,0 +1,23 @@
+const express = require('express');
+const router = express.Router();
+const { 
+  addContact, 
+  getContacts, 
+  getContactById, 
+  updateContact, 
+  deleteContact
+} = require('../controllers/contactController');
+const { protect } = require('../middleware/authMiddleware');
+const validateRequest = require('../middleware/validateRequest');
+
+// /api/contacts
+router.route('/')
+  .post(protect, validateRequest(['name']), addContact)
+  .get(protect, getContacts);
+
+router.route('/:id')
+  .get(protect, getContactById)
+  .put(protect, updateContact)
+  .delete(protect, deleteContact);
+
+module.exports = router;

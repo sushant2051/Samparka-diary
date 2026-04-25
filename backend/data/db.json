@@ -1,0 +1,46 @@
+{
+  "users": {},
+  "contacts": {
+    "mo308r0ei2cqq": {
+      "userId": "test-user-001",
+      "userName": "Avash",
+      "name": "Ram Sharma",
+      "phoneNumber": "9812345678",
+      "relationshipTag": "Dai",
+      "birthday": "1990-01-15",
+      "anniversary": null,
+      "emergencyContact": false,
+      "photoURL": "",
+      "contactId": "mo308r0ei2cqq"
+    },
+    "mo30ea5y4zl26": {
+      "userId": "user_sushant_gmail_com",
+      "userName": "Sushant",
+      "name": "Sushant",
+      "phoneNumber": "9876543200",
+      "email": "sushant@gmail.com",
+      "address": "Thamel",
+      "relationshipTag": "",
+      "birthday": "2026-04-23",
+      "anniversary": "2026-05-06",
+      "notes": "",
+      "emergencyContact": true,
+      "photoURL": "",
+      "contactId": "mo30ea5y4zl26"
+    }
+  },
+  "notes": {},
+  "reminders": {
+    "mo30ewnhcmezu": {
+      "userId": "user_sushant_gmail_com",
+      "contactId": "mo30ea5y4zl26",
+      "title": "holii",
+      "description": "vfv",
+      "reminderDate": "2026-04-17T20:23",
+      "type": "Other",
+      "status": "Pending",
+      "reminderId": "mo30ewnhcmezu"
+    }
+  },
+  "relationships": {}
+}
